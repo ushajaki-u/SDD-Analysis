@@ -75,6 +75,39 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 | *Parallel Multi-Feature Agent Execution* | *Spec Kitty* | Manages isolated Git worktrees so multiple feature agents work concurrently without conflicts. | TBD | TBD | TBD | TBD |
 | *Solo Rapid Prototyping & Constrained / Local LLMs* | *GSD (Open GSD)* | Low-ceremony context engineering minimizes token overhead for solo builders and local models. | TBD | TBD | TBD | TBD |
 
+### 4. SDD Framework Selection Matrix (Work in Progress)
+
+The objective is to develop a practical, self-service scoring matrix that helps developers, students, engineering teams, and enterprise architects select an SDD framework based on their individual needs.
+
+Users will be able to score frameworks against common evaluation dimensions, assign weights according to their priorities, and identify the framework that best fits their use case.
+
+### Preliminary Scoring Matrix
+
+| SDD Framework | Team Scalability | Enterprise Readiness | Workflow Coverage | Traceability | Licensing | Cost | Cloud Independence | Local LLM Support | Integrations | Total |
+|:--------------|:----------------:|:--------------------:|:-----------------:|:------------:|:---------:|:----:|:------------------:|:----------------:|:-----------:|:-----:|
+| BMAD Method   | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| GitHub Spec Kit | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| OpenSpec      | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+
+**Scoring scale**
+
+| Score | Definition |
+|:---:|:---|
+| 0 | Not supported |
+| 1 | Limited support |
+| 2 | Partially supported |
+| 3 | Well supported |
+| 4 | Strong, demonstrated support |
+
+**Planned enhancements**
+- Define measurable indicators for each evaluation dimension.
+- Allow users to enter their own scores and priorities.
+- Calculate total and weighted scores automatically.
+- Rank frameworks based on the selected priorities.
+- Extend the matrix to include additional SDD frameworks.
+
+*Future deliverable: An Excel-based evaluation tool with editable scoring cells, configurable weights, automatic calculations, and framework rankings.*
+
 ## 5. Preliminary Gaps & Open Research Questions (Based on Initial Reading)
 
 > *Note to Professor / Reviewer:* These six gaps represent critical limitations identified during my initial literature review and architectural analysis. Each gap is structured consistently around its real-world impact, current tooling limitations, core research question, and proposed experimental approach to be validated through hands-on builds (Example 1 and Example 2).
@@ -115,9 +148,8 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 - **Core Research Question:** How can progressive, checklist-driven scaffolding and iterative learning loops enable students and junior engineers with zero prior enterprise experience to author effective SDD specifications?
 - **Proposed Hypothesis / Experiment:** Design a structured, role-based *Student SDD Starter Checklist* paired with Socratic agent questioning and tight iterative build-test-refine cycles, testing how effectively it catches missing edge cases.
 
-## 6. Planned Repository Structure
 
-## 6. Planned Repository Structure
+## 6. Planned Repository Structure (WIP)
 
 ```text
 ├── docs/
