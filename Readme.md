@@ -4,6 +4,9 @@
 
 ## 1. What is Spec-Driven Development (SDD)?
 
+**[D — Documentation / Literature]**
+
+
 **Spec-Driven Development (SDD)** is an AI-native software engineering methodology in which a structured, version-controlled **specification** is authored, reviewed, and approved before any implementation code is written.
 
 In the era of AI coding agents, SDD acts as the **operational contract and single source of truth** between human stakeholders and AI models. Rather than relying on ad-hoc "vibe coding"—where developers prompt an LLM iteratively and lose architectural context across sessions—SDD enforces a repeatable, auditable pipeline:
@@ -15,6 +18,8 @@ Constitution (Project Rules) ──▶️ Specify (Requirements & Acceptance Cri
 ---
 
 ## 2. Why Do We Need SDD? (Vibe Coding Limits, AI-SDLC & Role Evolution)
+**[D — Documentation / Literature]**
+
 
 When AI agents can generate thousands of lines of code in minutes, **writing code is no longer the bottleneck—clarity, architectural alignment, bidirectional traceability, and maintainability are**. Without a formal specification upfront, AI agents hallucinate edge cases, violate system boundaries, and write tests that validate their own flawed assumptions rather than true business intent.
 
@@ -55,6 +60,7 @@ SDD shifts every role from **manual artifact creation and late-stage firefightin
 ---
 
 ## 3. SDD Methodologies & Frameworks in Scope
+**[D — Documentation / Literature]**
 
 > *Current Study Status (Initial Literature Review Phase):*  
 > To ensure deep, reproducible hands-on evaluation within a focused one-month study window, this benchmark prioritizes the top three foundational open-source SDD archetypes (**BMAD Method**, **OpenSpec**, and **GitHub Spec Kit**). Hands-on implementation status for **Example 1** and **Example 2** is marked *TBD* and will be updated as builds are completed.
@@ -76,6 +82,7 @@ SDD shifts every role from **manual artifact creation and late-stage firefightin
 ---
 
 ## 4. Measurement Criteria & Evaluation Protocol *(Work in Progress — TBD)*
+**[D — Documentation / Literature]**
 
 > **Current Study Status (WIP):** Designing a fair, lightweight, and non-biased measurement protocol for Spec-Driven Development is an active part of this research. Rather than locking into rigid metrics prematurely, the evaluation criteria and decision matrices below are structured as working drafts to be reviewed with my advisor and finalized during hands-on execution of **Example 1** and **Example 2**.
 
@@ -157,6 +164,7 @@ The long-term objective is to develop a practical, self-service scoring matrix t
 ---
 
 ## 5. Preliminary Gaps & Open Research Questions *(Initial Literature Review — Pre-Experimentation)*
+**[D — Documentation / Literature]**
 
 > **Status Disclaimer:** The six gaps below represent **preliminary hypotheses based solely on initial documentation and architectural review**—no hands-on experimentation has been executed yet. Each gap is structured consistently around its real-world impact, current tooling limitations, core research question, and proposed experiment to be empirically validated or refuted during **Example 1** and **Example 2**.
 
@@ -213,4 +221,15 @@ The long-term objective is to develop a practical, self-service scoring matrix t
 │   ├── openspec/                         # Example 1 & Example 2 + token/cost logs
 │   └── github-spec-kit/                  # Example 1 & Example 2 + token/cost logs
 └── README.md
+
+
+---
 ```
+
+### Evidence Classification Legend
+
+| Label | Evidence Type | Meaning |
+|:---:|---|---|
+| <span style="color:blue">**D**</span> | **Documentation / Literature** | Evidence from framework documentation, technical references, and published literature. |
+| <span style="color:orange">**H**</span> | **Hands-on Observation** | Findings from installing, configuring, using, and testing the frameworks. |
+| <span style="color:green">**M**</span> | **Measured Finding** | Findings supported by recorded measurements, such as token usage, execution time, defect rates, and test outcomes. |
