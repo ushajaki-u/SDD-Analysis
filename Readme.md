@@ -51,27 +51,6 @@ SDD shifts every role from **manual artifact creation and late-stage firefightin
 * **User Acceptance Testing (UAT / SMEs):** Validates behavior directly against agreed-upon business scenarios in the spec, eliminating ambiguity over what "done" means.
 * **Performance & Reliability Engineer:** Embeds non-functional requirements (latency SLAs, throughput, load thresholds) into the upfront spec so performance benchmarks are verified continuously.
 
-### A. Traditional SDLC vs. AI-Driven SDLC (With SDD)
-
-| Lifecycle Phase | Traditional SDLC | AI-Driven SDLC (With SDD) |
-| :--- | :--- | :--- |
-| **1. Requirements & Discovery** | Static PRDs/BRDs written in documents disconnected from the codebase; prone to ambiguity during handoffs. | Living, version-controlled Markdown specs (`spec.md`, `constitution.md`) stored directly in Git as machine-readable truth. |
-| **2. System Design & Architecture** | Architecture diagrams and tech specs created manually; often fall out of sync once coding starts. | AI translates approved functional specs into technical design plans (`plan.md`), API contracts, and dependency maps before coding. |
-| **3. Implementation & Coding** | Developers manually write boilerplate and business logic line-by-line over sprints. | Specs decompose into atomic tasks (`tasks.md`) executed by human-supervised AI coding agents against strict architectural guardrails. |
-| **4. Testing & Quality Assurance** | QA writes test plans late in the cycle; unit tests and acceptance criteria frequently lag behind code. | Acceptance criteria in the spec directly drive automated unit, integration, UAT, and performance test generation. |
-| **5. Maintenance, Traceability & Defect Resolution** | Enterprise ALM tools (e.g., DOORS, Jama) enforce multi-year requirement-to-test traceability, though manual maintenance is heavy. | **Open Research Gap:** Lacks automated bidirectional traceability (Req ↔️ Code ↔️ Test) and clear workflows for post-release hotfixes. |
-
-### B. How Roles Evolve Across the Lifecycle Under SDD
-
-SDD shifts every role from **manual artifact creation and late-stage firefighting** to **upfront intent definition, review gates, and verification**:
-
-* **Product Manager (PM):** Co-authors the project **Constitution** and feature **Specifications**—locking in user outcomes, non-negotiable business rules, and scope boundaries before any code is generated.
-* **Business Analyst (BA):** Translates complex domain rules, edge cases, and compliance requirements into structured, unambiguous acceptance criteria (`Given/When/Then`) that AI agents can parse deterministically.
-* **Software Architect / Tech Lead:** Defines technical guardrails (stack, security, modularity, maintainability standards) in the constitution and reviews AI-generated technical plans (`plan.md`) before execution.
-* **Developer:** Transitions from typing boilerplate to **agent orchestration, code review, and maintainability enforcement**—guiding AI agents, debugging complex issues, and keeping generated code clean and modular.
-* **QA / Test Engineer:** Engages upfront during spec authoring; uses the locked specification as an objective oracle to validate AI-generated unit/integration tests and prevent self-fulfilling test suites.
-* **User Acceptance Testing (UAT / SMEs):** Validates behavior directly against agreed-upon business scenarios in the spec, eliminating ambiguity over what "done" means.
-* **Performance & Reliability Engineer:** Embeds non-functional requirements (latency SLAs, throughput, load thresholds) into the upfront spec so performance benchmarks are verified continuously.
 
 ---
 
