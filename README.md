@@ -55,9 +55,13 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 | **[OpenSpec](https://github.com/Fission-AI/OpenSpec)**<br>*(Brownfield Delta-Spec Framework)* | **Open Source** (MIT / Free) | TBD | TBD | **Strong change/delta traceability:** Tracks `ADDED` / `MODIFIED` / `REMOVED` spec deltas per change folder over time. | **Token Load:** Low-to-Moderate.<br>**Local LLM:** CLI-agnostic; strong candidate for $0 local LLMs. | • **Student:** Easy to grasp iterative spec evolution.<br>• **SWE:** Fast, minimal friction on existing repos.<br>• **Architect:** Clean audit trail without heavy ceremony. |
 | **[GitHub Spec Kit](https://github.com/github/spec-kit)**<br>*(Official CLI Spec-to-Task Toolkit)* | **Open Source** (MIT / Free) | TBD | TBD | **Linear forward traceability:** Links Constitution → Specify → Plan → Tasks in Git without reverse impact analysis. | **Token Load:** Moderate.<br>**Local LLM:** Works with Copilot, Claude Code, Gemini CLI, and local OpenAI-compatible endpoints. | • **Student:** Clear, linear, textbook SDD pipeline.<br>• **SWE:** Clean Git workflow integration.<br>• **Architect:** Enforces a repo-wide Constitution. |
 
-> **Scope Note — Broader Ecosystem (Future Exploration):**  
-> Beyond these three primary methodologies, the broader SDD ecosystem includes specialized tools such as **[Superpowers](https://github.com/obra/superpowers)** (agentic skills & subagent TDD workflows), **[AWS Kiro](https://kiro.dev/)** (proprietary spec-native IDE), **[Spec Kitty](https://github.com/Priivacy-ai/spec-kitty)** (parallel Git worktree orchestration), and **[GSD / Open GSD](https://github.com/open-gsd/gsd-core)** (low-ceremony, context-engineered SDD). These are intentionally deferred to future iterations so the current study can establish a rigorous, apples-to-apples baseline across the three core SDD patterns first.
-
+> **Scope Note — Broader Ecosystem (Future Exploration)**  
+> To establish a rigorous, apples-to-apples baseline within our current study window, hands-on benchmarking is intentionally scoped to the three core open-source archetypes above. Additional specialized tools are tracked below for future iterations (with more to be added as discovered):
+> * **[Superpowers](https://github.com/obra/superpowers):** Agentic skills and subagent TDD workflows
+> * **[AWS Kiro](https://kiro.dev/):** Proprietary spec-native IDE
+> * **[Spec Kitty](https://github.com/Priivacy-ai/spec-kitty):** Parallel Git worktree orchestration
+> * **[GSD / Open GSD](https://github.com/open-gsd/gsd-core):** Low-ceremony, context-engineered SDD
+> * *Additional emerging SDD tools to be added as they are evaluated.*
 ---
 
 ## 4. Decision Matrix: When to Pick What & Grading (Preliminary — Scores TBD)
@@ -66,13 +70,11 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 
 | Scenario / Primary Goal | Recommended Tool | Why It Fits (Initial Hypothesis) | Student Accessibility Grade | Enterprise Governance Grade | Local LLM ($0) Viability Grade | Overall Grade |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| *Full Enterprise Multi-Role Governance* (Greenfield) | *BMAD Method* | Separates PM, Architect, Scrum, Dev, and QA artifacts cleanly (single-operator simulation today). | TBD | TBD | TBD | TBD |
-| *Updating Existing / Brownfield Codebases* | *OpenSpec* | Lightweight ADDED / MODIFIED / REMOVED delta specs avoid rewriting entire system docs. | TBD | TBD | TBD | TBD |
-| *Standardized Git-Native Greenfield Workflow* | *GitHub Spec Kit* | Clean Constitution → Spec → Plan → Tasks flow with broad CLI/agent compatibility. | TBD | TBD | TBD | TBD |
-| *Strict Test-Driven Development (TDD) & Code Quality* | *Superpowers* | Enforces brainstorming, isolated git worktrees, and test-first verification gates. | TBD | TBD | TBD | TBD |
-| *Out-of-the-Box Visual IDE Experience* (Non-Local) | *AWS Kiro* | Built-in requirements → design → tasks UI with zero CLI setup, *but proprietary with strict free credit limits. | *TBD | TBD | N/A (Cloud-only) | TBD |
-| *Parallel Multi-Feature Agent Execution* | *Spec Kitty* | Manages isolated Git worktrees so multiple feature agents work concurrently without conflicts. | TBD | TBD | TBD | TBD |
-| *Solo Rapid Prototyping & Constrained / Local LLMs* | *GSD (Open GSD)* | Low-ceremony context engineering minimizes token overhead for solo builders and local models. | TBD | TBD | TBD | TBD |
+| **Full Enterprise Multi-Role Governance** *(Greenfield)* | **BMAD Method** | Separates PM, Architect, Scrum, Dev, and QA artifacts cleanly (single-operator simulation today). | TBD | TBD | TBD | TBD |
+| **Updating Existing / Brownfield Codebases** | **OpenSpec** | Lightweight `ADDED` / `MODIFIED` / `REMOVED` delta specs avoid rewriting entire system docs. | TBD | TBD | TBD | TBD |
+| **Standardized Git-Native Greenfield Workflow** | **GitHub Spec Kit** | Clean Constitution → Spec → Plan → Tasks flow with broad CLI/agent compatibility. | TBD | TBD | TBD | TBD |
+
+> *Note: Additional scenarios and specialized tools—including **Superpowers** (strict TDD/subagents), **AWS Kiro** (visual IDE), **Spec Kitty** (parallel Git worktrees), and **GSD / Open GSD** (solo rapid prototyping)—will be benchmarked and added to this matrix in future iterations.*
 
 ### 4.5 SDD Framework Selection Matrix (Work in Progress)
 
