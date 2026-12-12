@@ -1,6 +1,12 @@
 # Spec-Driven Development (SDD): A Practical Evaluation & Comparative Study
 
 > **Study Proposal & Research Outline:** This repository documents the scope, comparative framework, initial literature review observations, and open architectural gaps of Spec-Driven Development (SDD), to be validated through hands-on experiments (**Example 1** and **Example 2**).
+> 
+
+![Spec-Driven Development: From Intent to Implementation](chibis/From%20Intent%20to%20Implementation.png)
+
+*Visual overview of the research scope. See the sections below for detailed
+methodology, evaluation criteria, and findings.*
 
 ## 1. What is Spec-Driven Development (SDD)?
 
@@ -61,9 +67,6 @@ SDD shifts every role from **manual artifact creation and late-stage firefightin
 
 ## 3. SDD Methodologies & Frameworks in Scope
 
-![From Intent to Implementation — Visual Overview of Research Scope](chibis/From%20Intent%20to%20Implementation.png)
-
-*Visual overview of the research scope. See the sections below for detailed methodology, evaluation criteria, and findings.*
 **[D — Documentation / Literature]**
 
 > *Current Study Status (Initial Literature Review Phase):*  
