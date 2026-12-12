@@ -60,6 +60,10 @@ SDD shifts every role from **manual artifact creation and late-stage firefightin
 ---
 
 ## 3. SDD Methodologies & Frameworks in Scope
+
+![From Intent to Implementation — Visual Overview of Research Scope](chibis/From%20Intent%20to%20Implementation.png)
+
+*Visual overview of the research scope. See the sections below for detailed methodology, evaluation criteria, and findings.*
 **[D — Documentation / Literature]**
 
 > *Current Study Status (Initial Literature Review Phase):*  
