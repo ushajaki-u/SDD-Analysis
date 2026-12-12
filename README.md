@@ -44,16 +44,16 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 
 ---
 
-## 3. Comparative Evaluation of SDD Methodologies & Frameworks
+## 3. SDD Methodologies & Frameworks in Scope
 
 > *Current Study Status (Initial Literature Review Phase):*  
-> To ensure deep, reproducible hands-on evaluation within a focused one-month study window, this benchmark prioritizes the top three foundational open-source SDD archetypes (**BMAD Method**, **OpenSpec**, and **GitHub Spec Kit**). License status and initial architecture notes reflect documentation review; hands-on builds (Example 1 and Example 2), token/dollar telemetry, local LLM benchmarks, and final grades are marked *TBD* and will be updated once practical testing is completed.
+> To ensure deep, reproducible hands-on evaluation within a focused one-month study window, this benchmark prioritizes the top three foundational open-source SDD archetypes (**BMAD Method**, **OpenSpec**, and **GitHub Spec Kit**). Hands-on implementation status for **Example 1** and **Example 2** is marked *TBD* and will be updated as builds are completed.
 
-| Methodology / Tool | License & Open-Source Status | Example 1 | Example 2 | Traceability Support (Initial Read) | Cost (Tokens / $) & Local LLM Support | Multi-Lens Notes (Student / SWE / Architect) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD)**<br>*(Enterprise Agile Multi-Agent Framework)* | **Open Source** (MIT / Free) | TBD | TBD | **Strongest forward artifact chain:** Links PRD → Architecture → Epics → Sharded Stories → Dev/QA checklists, though lacks automated bidirectional code sync. | **Token Load:** High (multi-persona artifacts).<br>**Local LLM:** CLI/prompt-driven; testable on local LLMs (Ollama/vLLM) with ≥32K–64K context. | • **Student:** Steepest learning curve; great for seeing full SDLC roles.<br>• **SWE:** Heavy ceremony for small tasks.<br>• **Architect:** Top pick for enterprise governance (single-operator simulation). |
-| **[OpenSpec](https://github.com/Fission-AI/OpenSpec)**<br>*(Brownfield Delta-Spec Framework)* | **Open Source** (MIT / Free) | TBD | TBD | **Strong change/delta traceability:** Tracks `ADDED` / `MODIFIED` / `REMOVED` spec deltas per change folder over time. | **Token Load:** Low-to-Moderate.<br>**Local LLM:** CLI-agnostic; strong candidate for $0 local LLMs. | • **Student:** Easy to grasp iterative spec evolution.<br>• **SWE:** Fast, minimal friction on existing repos.<br>• **Architect:** Clean audit trail without heavy ceremony. |
-| **[GitHub Spec Kit](https://github.com/github/spec-kit)**<br>*(Official CLI Spec-to-Task Toolkit)* | **Open Source** (MIT / Free) | TBD | TBD | **Linear forward traceability:** Links Constitution → Specify → Plan → Tasks in Git without reverse impact analysis. | **Token Load:** Moderate.<br>**Local LLM:** Works with Copilot, Claude Code, Gemini CLI, and local OpenAI-compatible endpoints. | • **Student:** Clear, linear, textbook SDD pipeline.<br>• **SWE:** Clean Git workflow integration.<br>• **Architect:** Enforces a repo-wide Constitution. |
+| Methodology / Tool | Primary Archetype | License & Open-Source Status | Example 1 | Example 2 |
+| :--- | :--- | :--- | :---: | :---: |
+| **[BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD)** | Enterprise Agile Multi-Agent Framework | **Open Source** (MIT / Free) | TBD | TBD |
+| **[OpenSpec](https://github.com/Fission-AI/OpenSpec)** | Brownfield Delta-Spec Framework | **Open Source** (MIT / Free) | TBD | TBD |
+| **[GitHub Spec Kit](https://github.com/github/spec-kit)** | Official CLI Spec-to-Task Toolkit | **Open Source** (MIT / Free) | TBD | TBD |
 
 > **Scope Note — Broader Ecosystem (Future Exploration)**  
 > To establish a rigorous, apples-to-apples baseline within our current study window, hands-on benchmarking is intentionally scoped to the three core open-source archetypes above. Additional specialized tools are tracked below for future iterations (with more to be added as discovered):
@@ -62,13 +62,37 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 > * **[Spec Kitty](https://github.com/Priivacy-ai/spec-kitty):** Parallel Git worktree orchestration
 > * **[GSD / Open GSD](https://github.com/open-gsd/gsd-core):** Low-ceremony, context-engineered SDD
 > * *Additional emerging SDD tools to be added as they are evaluated.*
+>
+> 
+## 4. Measurement Criteria & Evaluation Protocol *(Work in Progress — TBD)*
+
+> **Current Study Status (WIP):** Designing a fair, lightweight, and non-biased measurement protocol for Spec-Driven Development is an active part of this research. Rather than locking into rigid metrics prematurely, the evaluation criteria and decision matrices below are structured as working drafts to be reviewed with my advisor and finalized during hands-on execution of **Example 1** and **Example 2**.
+
 ---
 
-## 4. Decision Matrix: When to Pick What & Grading (Preliminary — Scores TBD)
+### 4.1 Experimental Run Telemetry *(Candidate Metrics — TBD)*
 
-> *Note:* Initial fit recommendations are based on architectural review. Formal *1–5 numeric grades* across Student Accessibility, Enterprise Governance, Brownfield Agility, and Local LLM ($0 Cost) Viability will be scored after completing Example 1 and Example 2.
+In Spec-Driven Development, a major risk is **author and agent tunnel vision**: if the same human or AI context writes the specification, generates the code, and authors the tests, the test suite simply validates the builder's own blind spots.
 
-| Scenario / Primary Goal | Recommended Tool | Why It Fits (Initial Hypothesis) | Student Accessibility Grade | Enterprise Governance Grade | Local LLM ($0) Viability Grade | Overall Grade |
+To enforce independent verification across **Example 1** and **Example 2** without heavy overhead, every framework run is evaluated against a **pre-locked, hidden Golden Test Suite** (written once upfront before any framework runs). Exact thresholds and composite formulas are **TBD**, with the following candidate metrics under evaluation:
+
+| Candidate Metric | Working Definition / Formula *(Draft)* | Purpose / What It Measures | Status |
+| :--- | :--- | :--- | :---: |
+| **Token Cost** | `Total Tokens (Input + Output)` and `USD ($)` *(Spec + Code)* | Measures framework ceremony overhead and viability for $0 local open-weight LLMs. | Candidate |
+| **Time Taken** | `Total Elapsed Time (Minutes)` *(Spec to Build)* | Measures end-to-end delivery speed before external QA verification. | Candidate |
+| **Independent Defect Rate** | `Failed Golden Tests ÷ Total Golden Test Cases` | Measures true functional accuracy against blind, out-of-context tests to prevent confirmation bias. | Candidate |
+| **Traceability Coverage (TR)** | `Linked Requirements (Spec ↔ Code ↔ Test) ÷ Total Spec Requirements` | Measures end-to-end auditability and impact-analysis readiness *(addressing Gap 1)*. | TBD |
+| **Defect Density** | `Confirmed Defects ÷ KLOC (Thousand Lines of Code)` | Normalizes defect counts by codebase size so larger features are compared fairly. | TBD |
+| **Human Rework Loops** | `Count of manual prompt corrections or spec patches needed` | Measures developer friction, spec clarity, and practical agent autonomy. | TBD |
+
+> **Note:** Raw defect counts, total lines of code (LOC), and framework-generated test pass rates are also logged alongside the blind Golden Test results to contrast "self-graded" AI tests against independent verification.
+---
+
+### 4.2 Scenario-Based Decision Matrix *(Preliminary — Grades TBD)*
+
+> *Note:* Initial fit recommendations are based on architectural review. Formal **1–5 numeric grades** across **Student Accessibility**, **Enterprise Governance**, and **Local LLM ($0 Cost) Viability** will be scored after completing **Example 1** and **Example 2**.
+
+| Scenario / Primary Goal | Recommended Tool | Why It Fits *(Initial Hypothesis)* | Student Accessibility Grade | Enterprise Governance Grade | Local LLM ($0) Viability Grade | Overall Grade |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Full Enterprise Multi-Role Governance** *(Greenfield)* | **BMAD Method** | Separates PM, Architect, Scrum, Dev, and QA artifacts cleanly (single-operator simulation today). | TBD | TBD | TBD | TBD |
 | **Updating Existing / Brownfield Codebases** | **OpenSpec** | Lightweight `ADDED` / `MODIFIED` / `REMOVED` delta specs avoid rewriting entire system docs. | TBD | TBD | TBD | TBD |
@@ -76,42 +100,54 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 
 > *Note: Additional scenarios and specialized tools—including **Superpowers** (strict TDD/subagents), **AWS Kiro** (visual IDE), **Spec Kitty** (parallel Git worktrees), and **GSD / Open GSD** (solo rapid prototyping)—will be benchmarked and added to this matrix in future iterations.*
 
-### 4.5 SDD Framework Selection Matrix (Work in Progress)
+---
 
-The objective is to develop a practical, self-service scoring matrix that helps developers, students, engineering teams, and enterprise architects select an SDD framework based on their individual needs.
+### 4.3 Weighted Self-Service Scoring Matrix *(Work in Progress — TBD)*
 
-Users will be able to score frameworks against common evaluation dimensions, assign weights according to their priorities, and identify the framework that best fits their use case.
+The long-term objective is to develop a practical, self-service scoring matrix that helps developers, students, engineering teams, and enterprise architects select an SDD framework based on their individual needs. Users will be able to score frameworks against common evaluation dimensions, assign weights according to their priorities, and identify the framework that best fits their use case.
 
-### Preliminary Scoring Matrix
+#### Preliminary Scoring Rubric *(0–4 Scale)*
 
 | SDD Framework | Team Scalability | Enterprise Readiness | Workflow Coverage | Traceability | Licensing | Cost | Cloud Independence | Local LLM Support | Integrations | Total |
-|:--------------|:----------------:|:--------------------:|:-----------------:|:------------:|:---------:|:----:|:------------------:|:----------------:|:-----------:|:-----:|
-| BMAD Method   | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| GitHub Spec Kit | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| OpenSpec      | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **BMAD Method** | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| **GitHub Spec Kit** | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| **OpenSpec** | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 
-**Scoring scale**
+**Scoring Scale:**
+* **0** — Not supported
+* **1** — Limited support
+* **2** — Partially supported
+* **3** — Well supported
+* **4** — Strong, demonstrated support
 
-| Score | Definition |
-|:---:|:---|
-| 0 | Not supported |
-| 1 | Limited support |
-| 2 | Partially supported |
-| 3 | Well supported |
-| 4 | Strong, demonstrated support |
+**Planned Enhancements:**
+* Define measurable indicators for each evaluation dimension.
+* Allow users to enter their own scores and priorities.
+* Calculate total and weighted scores automatically.
+* Rank frameworks based on the selected priorities.
+* Extend the matrix to include additional SDD frameworks in future iterations.
 
-**Planned enhancements**
-- Define measurable indicators for each evaluation dimension.
-- Allow users to enter their own scores and priorities.
-- Calculate total and weighted scores automatically.
-- Rank frameworks based on the selected priorities.
-- Extend the matrix to include additional SDD frameworks.
-
-*Future deliverable: An Excel-based evaluation tool with editable scoring cells, configurable weights, automatic calculations, and framework rankings.*
+*Future Deliverable: An Excel-based evaluation tool with editable scoring cells, configurable weights, automatic calculations, and framework rankings.*
 
 ## 5. Preliminary Gaps & Open Research Questions (Based on Initial Reading)
 
-> *Note to Professor / Reviewer:* These six gaps represent critical limitations identified during my initial literature review and architectural analysis. Each gap is structured consistently around its real-world impact, current tooling limitations, core research question, and proposed experimental approach to be validated through hands-on builds (Example 1 and Example 2).
+> *Note to Professor / Reviewer:* Below is an executive summary matrix of six critical limitations identified during my initial literature review, followed by the detailed breakdown of each gap's real-world impact, research question, and experimental validation plan for **Example 1** and **Example 2**.
+
+### Summary Matrix of Identified SDD Gaps
+
+| # | Gap Area | Core Bottleneck | Research Focus & Experimental Validation |
+| :--- | :--- | :--- | :--- |
+| **1** | **Bidirectional Traceability** | Forward-only links (PRD → Tasks) lack automated sync back from code commits and test results. | Test explicit `REQ-XXX` IDs across specs, commits, and tests for automated impact analysis. |
+| **2** | **Distributed Multi-Human Teams** | Frameworks like BMAD simulate roles for one operator rather than concurrent domain specialists. | Prototype federated domain specs (UX, Security, Performance, QA) linked via shared `REQ-XXX` contracts. |
+| **3** | **Post-Release Hotfixes at Scale** | Greenfield-first workflows risk spec-to-code drift during urgent bug fixes in 1M+ LOC systems. | Compare *Spec-First* vs. *Code-First + Spec Back-Port* workflows on simulated defects in Example 2. |
+| **4** | **Code Maintainability & Skills** | Specs define *what* to build, leaving AI agents to produce verbose or tightly coupled code. | Benchmark defect resolution with vs. without a reusable `skills/maintainability-guardrails.md` skill. |
+| **5** | **Cloud Lock-In vs. Local LLMs** | Multi-agent SDD incurs high cloud token costs and rate limits for students and researchers. | Benchmark $0 local open-weight models (*Nemotron*, *Qwen Coder*, *DeepSeek*) via Ollama/vLLM. |
+| **6** | **Junior Engineer Onboarding** | Novices lack the enterprise intuition to write complete specs, causing AI to scale flawed assumptions. | Evaluate a role-based *Student SDD Starter Checklist* + Socratic agent questioning on edge-case catch rates. |
+
+---
+
+### Detailed Gap Analysis & Experimental Hypotheses
 
 ### Gap 1: Lack of True Bidirectional Traceability (Multi-Year / Automotive Standard)
 - **Why It Matters:** In long-running, multi-year programs (such as automotive systems engineering), teams rotate over years while systems evolve continuously. Engineers must be able to trace every artifact bidirectionally (Requirement ID ↔️ Architecture ↔️ Code Commit ↔️ Verification Test) to perform safe impact analysis whenever requirements change or defects arise.
@@ -166,3 +202,4 @@ Users will be able to score frameworks against common evaluation dimensions, ass
 │   ├── github-spec-kit/                  # Example 1 & Example 2 + token/cost logs
 │   └── superpowers/                      # Example 1 & Example 2 + token/cost logs
 └── README.md
+
