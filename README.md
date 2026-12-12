@@ -4,12 +4,6 @@ This repo has been created to learn, implement and critique existing SDD methodo
 
 > *Study Proposal & Research Outline:* This document outlines the scope, comparative framework, initial literature review observations, and open architectural gaps to be validated through hands-on experiments (Example 1 and Example 2).
 
-> *Note:* Insert your end-to-end SDD Workflow & Traceability Diagram below once created.
-
-![SDD Workflow Overview](./docs/images/sdd-overview-placeholder.png)
-
----
-
 ## 1. What is Spec-Driven Development (SDD)?
 
 *Spec-Driven Development (SDD)* is an AI-native software engineering methodology in which a structured, version-controlled *specification* is authored, reviewed, and approved before any implementation code is written.
@@ -53,53 +47,89 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 ## 3. Comparative Evaluation of SDD Methodologies & Frameworks
 
 > *Current Study Status (Initial Literature Review Phase):*  
-> The assessments below reflect *initial findings from documentation and architectural review only. Hands-on builds (Example 1 and Example 2), token/dollar telemetry, local LLM benchmarks, and final multi-lens grades are marked **TBD* and will be updated once practical implementation and testing are completed.
+> License/open-source status and initial architecture notes reflect documentation review. Hands-on builds (Example 1 and Example 2), token/dollar telemetry, local LLM benchmarks, and final grades are marked *TBD* and will be updated once practical testing is completed.
 
-| Methodology / Tool | Example 1 | Example 2 | Traceability Support (Initial Read) | Cost (Tokens / $) & Local LLM Support | Multi-Lens Grade & When to Pick What (Student / SWE / Architect) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| *[BMAD Method](https://github.com)<br>(Full-Lifecycle Enterprise Agile Multi-Agent Framework)* | TBD | TBD | *Strongest forward artifact chain:* Links PRD → Architecture → Epics → Sharded Stories → Dev/QA checklists, though still lacks automated bidirectional code/commit sync. | *Token Load:* High (multi-persona agents generate extensive PRDs, architecture docs, and stories).<br>*Paid vs. Local:* Commonly paired with Claude Code/Cursor; to be tested on local LLMs (Ollama/vLLM) with ≥32K–64K context. | *Initial Assessment (High Enterprise Fit):<br>• **Student:* Steepest learning curve, best for learning full end-to-end SDLC roles.<br>• *SWE:* Heavy ceremony for small tasks, strong structure for complex builds.<br>• *Architect:* *Top pick for enterprise governance, though currently geared toward a single operator simulating roles.<br>• **Pick when:* Building complex, multi-role systems from scratch. |
-| *[OpenSpec](https://github.com)<br>(Lightweight Brownfield Delta-Spec Framework)* | TBD | TBD | *Strong change/delta traceability:* Tracks ADDED / MODIFIED / REMOVED spec deltas per change folder, making feature evolution auditable over time. | *Token Load:* Low-to-Moderate (focused delta specs).<br>*Paid vs. Local:* CLI-agnostic; strong candidate for *$0 local LLMs* due to smaller context footprint. | *Initial Assessment:<br>• **Student:* Easy to grasp how specs evolve over time.<br>• *SWE:* Fast, minimal friction on existing repos.<br>• *Architect:* Preserves change history cleanly without heavyweight ceremony.<br>• *Pick when:* Working on *brownfield / existing codebases* needing iterative updates. |
-| *[GitHub Spec Kit](https://github.com)<br>(Official CLI Spec-to-Task Toolkit)* | TBD | TBD | *Linear forward traceability:* Links Constitution → Specify → Plan → Tasks inside Git, without automated reverse impact analysis. | *Token Load:* Moderate.<br>*Paid vs. Local:* Works across Copilot, Claude Code, Gemini CLI, and local OpenAI-compatible endpoints. | *Initial Assessment:<br>• **Student:* Clear, linear, textbook SDD pipeline.<br>• *SWE:* Clean integration into standard Git workflows.<br>• *Architect:* Enforces a project-wide Constitution across teams.<br>• *Pick when:* Standardizing greenfield team workflows inside GitHub ecosystems. |
-| *[Superpowers](https://github.com)<br>(Agentic Skills & Subagent TDD Workflow)* | TBD | TBD | *Test-to-task traceability:* Enforces strict Test-Driven Development (TDD) and isolated subagent verification per task, rather than enterprise requirement IDs. | *Token Load:* High (subagent isolation + strict TDD cycles).<br>*Paid vs. Local:* Built primarily for Claude Code / agentic harnesses; local LLM viability TBD. | *Initial Assessment:<br>• **Student:* Teaches disciplined brainstorming and TDD.<br>• *SWE:* *Strongest focus on code quality, git worktrees, and verification.<br>• **Architect:* Reduces AI hallucination via strict test-first gates.<br>• *Pick when:* Code reliability and strict TDD matter more than multi-persona PM artifacts. |
-| *[AWS Kiro](https://kiro.dev)<br>(Spec-Native Agentic IDE)* | TBD | TBD | *Structured requirement-to-task linking:* Maps numbered requirements in requirements.md to design.md and tasks.md inside the IDE. | *Token Load:* Moderate-to-High.<br>*Paid vs. Local:* Commercial IDE pricing (credit-based); tied to hosted cloud models. | *Initial Assessment:<br>• **Student:* Zero-setup visual SDD experience.<br>• *SWE / Architect:* Tightly coupled requirements → design → tasks workflow, but locks into a specific IDE.<br>• *Pick when:* Teams want out-of-the-box IDE-integrated SDD without CLI setup. |
+| Methodology / Tool | License & Open-Source Status | Example 1 | Example 2 | Traceability Support (Initial Read) | Cost (Tokens / $) & Local LLM Support | Multi-Lens Notes (Student / SWE / Architect) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| *[BMAD Method](https://github.com)<br>(Enterprise Agile Multi-Agent Framework)* | *Open Source* (MIT / Free) | TBD | TBD | *Strongest forward artifact chain:* Links PRD → Architecture → Epics → Sharded Stories → Dev/QA checklists, though lacks automated bidirectional code sync. | *Token Load:* High (multi-persona artifacts).<br>*Local LLM:* CLI/prompt-driven; testable on local LLMs (Ollama/vLLM) with ≥32K–64K context. | • *Student:* Steepest learning curve; great for seeing full SDLC roles.<br>• *SWE:* Heavy ceremony for small tasks.<br>• *Architect:* Top pick for enterprise governance (single-operator simulation). |
+| *[OpenSpec](https://github.com)<br>(Brownfield Delta-Spec Framework)* | *Open Source* (MIT / Free) | TBD | TBD | *Strong change/delta traceability:* Tracks ADDED / MODIFIED / REMOVED spec deltas per change folder over time. | *Token Load:* Low-to-Moderate.<br>*Local LLM:* CLI-agnostic; strong candidate for *$0 local LLMs. | • **Student:* Easy to grasp iterative spec evolution.<br>• *SWE:* Fast, minimal friction on existing repos.<br>• *Architect:* Clean audit trail without heavy ceremony. |
+| *[GitHub Spec Kit](https://github.com)<br>(Official CLI Spec-to-Task Toolkit)* | *Open Source* (MIT / Free) | TBD | TBD | *Linear forward traceability:* Links Constitution → Specify → Plan → Tasks in Git without reverse impact analysis. | *Token Load:* Moderate.<br>*Local LLM:* Works with Copilot, Claude Code, Gemini CLI, and local OpenAI-compatible endpoints. | • *Student:* Clear, linear, textbook SDD pipeline.<br>• *SWE:* Clean Git workflow integration.<br>• *Architect:* Enforces a repo-wide Constitution. |
+| *[Superpowers](https://github.com)<br>(Agentic Skills & Subagent TDD Workflow)* | *Open Source* (MIT / Free) | TBD | TBD | *Test-to-task traceability:* Enforces strict Test-Driven Development (TDD) and subagent verification per task. | *Token Load:* High (subagent isolation + TDD loops).<br>*Local LLM:* Built for agentic harnesses; local viability TBD. | • *Student:* Teaches disciplined brainstorming & TDD.<br>• *SWE:* Strongest focus on code quality & git worktrees.<br>• *Architect:* Cuts hallucinations via strict test-first gates. |
+| **[AWS Kiro](https://kiro.dev/)**<br>*(Spec-Native Agentic IDE)* | *Proprietary / Commercial* (Closed Source; Free tier capped at 50 credits/mo, then $20–$200/mo) | TBD | TBD | *Structured requirement-to-task linking:* Maps numbered requirements in requirements.md to design.md and tasks.md inside the IDE. | *Token Load:* Moderate-to-High (credit-metered).<br>*Local LLM:* *No—tied to AWS hosted cloud models and credit tiers. | • **Student:* Zero-setup visual IDE, *but restricted by 50-credit free cap.<br>• **SWE / Architect:* Smooth integrated workflow, but creates vendor/IDE lock-in. |
+| *[Spec Kitty](https://github.com)<br>(Parallel Git Worktree Orchestration)* | *Open Source* (MIT / Free) | TBD | TBD | *Feature-branch & worktree traceability:* Isolates parallel feature specs and tasks across separate Git worktrees. | *Token Load:* High (parallel agents).<br>*Local LLM:* CLI-driven; supports multiple agent backends. | • *Student / SWE / Architect:* Enables parallel multi-feature agents without branch collisions. |
+| **[GSD / Open GSD](https://github.com/open-gsd/gsd-core)**<br>*(Low-Ceremony, Context-Engineered SDD)* | *Open Source* (MIT / Free) | TBD | TBD | *Minimal / lightweight traceability:* Prioritizes fast execution and clean context windows over formal requirement matrices. | *Token Load:* Low-to-Moderate (context-pruned).<br>*Local LLM:* Lightweight prompts; strong candidate for *$0 local LLMs. | • **Student / SWE:* Fast, pragmatic, low bureaucracy.<br>• *Architect:* Lighter governance than BMAD. |
 
+---
+
+## 4. Decision Matrix: When to Pick What & Grading (Preliminary — Scores TBD)
+
+> *Note:* Initial fit recommendations are based on architectural review. Formal *1–5 numeric grades* across Student Accessibility, Enterprise Governance, Brownfield Agility, and Local LLM ($0 Cost) Viability will be scored after completing Example 1 and Example 2.
+
+| Scenario / Primary Goal | Recommended Tool | Why It Fits (Initial Hypothesis) | Student Accessibility Grade | Enterprise Governance Grade | Local LLM ($0) Viability Grade | Overall Grade |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| *Full Enterprise Multi-Role Governance* (Greenfield) | *BMAD Method* | Separates PM, Architect, Scrum, Dev, and QA artifacts cleanly (single-operator simulation today). | TBD | TBD | TBD | TBD |
+| *Updating Existing / Brownfield Codebases* | *OpenSpec* | Lightweight ADDED / MODIFIED / REMOVED delta specs avoid rewriting entire system docs. | TBD | TBD | TBD | TBD |
+| *Standardized Git-Native Greenfield Workflow* | *GitHub Spec Kit* | Clean Constitution → Spec → Plan → Tasks flow with broad CLI/agent compatibility. | TBD | TBD | TBD | TBD |
+| *Strict Test-Driven Development (TDD) & Code Quality* | *Superpowers* | Enforces brainstorming, isolated git worktrees, and test-first verification gates. | TBD | TBD | TBD | TBD |
+| *Out-of-the-Box Visual IDE Experience* (Non-Local) | *AWS Kiro* | Built-in requirements → design → tasks UI with zero CLI setup, *but proprietary with strict free credit limits. | *TBD | TBD | N/A (Cloud-only) | TBD |
+| *Parallel Multi-Feature Agent Execution* | *Spec Kitty* | Manages isolated Git worktrees so multiple feature agents work concurrently without conflicts. | TBD | TBD | TBD | TBD |
+| *Solo Rapid Prototyping & Constrained / Local LLMs* | *GSD (Open GSD)* | Low-ceremony context engineering minimizes token overhead for solo builders and local models. | TBD | TBD | TBD | TBD |
 
 ## 5. Preliminary Gaps & Open Research Questions (Based on Initial Reading)
 
-> *Note to Professor / Reviewer:* These five gaps represent critical limitations identified during my initial literature review and architectural analysis. They serve as the core research questions I plan to test and validate once hands-on coding (Example 1 and Example 2) is completed.
+> *Note to Professor / Reviewer:* These six gaps represent critical limitations identified during my initial literature review and architectural analysis. Each gap is structured consistently around its real-world impact, current tooling limitations, core research question, and proposed experimental approach to be validated through hands-on builds (Example 1 and Example 2).
 
-### Gap 1: Lack of True Bidirectional Traceability (The Multi-Year / Automotive Standard)
-* *Why This Matters:* In long-running, multi-year programs (such as automotive systems engineering), teams rotate over years while products evolve continuously. Every requirement must maintain *bidirectional traceability* (Requirement ID ↔️ Architecture ↔️ Code Commit ↔️ Verification Test) so engineers can run accurate impact analysis whenever a requirement changes or a defect occurs.
-* *Current SDD Reality:* While frameworks like *BMAD* and *AWS Kiro* provide forward artifact linking (PRD → Design → Stories/Tasks) and *OpenSpec* tracks change deltas, *none natively enforce automated bidirectional traceability* down to code commits and test results—nor do they automatically flag upstream requirements when downstream code changes.
+### Gap 1: Lack of True Bidirectional Traceability (Multi-Year / Automotive Standard)
+- **Why It Matters:** In long-running, multi-year programs (such as automotive systems engineering), teams rotate over years while systems evolve continuously. Engineers must be able to trace every artifact bidirectionally (Requirement ID ↔️ Architecture ↔️ Code Commit ↔️ Verification Test) to perform safe impact analysis whenever requirements change or defects arise.
+- **Current SDD Limitation:** While frameworks like *BMAD* and *AWS Kiro* offer forward artifact linking (PRD → Design → Stories/Tasks) and *OpenSpec* tracks spec deltas, none natively enforce automated bidirectional traceability down to code commits and test execution results—or alert teams when downstream code changes invalidate upstream requirements.
+- **Core Research Question:** How can lightweight, Git-native SDD workflows maintain automated bidirectional traceability between specification IDs, code changes, and test results without the heavy overhead of legacy ALM tools?
+- **Proposed Hypothesis / Experiment:** Introduce explicit, structured Requirement IDs (REQ-XXX) across specs, code comments/commits, and test assertions in Example 1 and Example 2 to evaluate automated impact tracking.
 
 ### Gap 2: "Single-Player Persona Simulation" vs. Distributed Multi-Human Enterprise Teams
-* *The Limitation Observed in BMAD:* Although *BMAD* is remarkably thorough in modeling enterprise roles (PM, UX, Architect, Scrum Master, Developer, QA), it is designed primarily from a *single-person point of view*—one operator switching agent hats inside a single local workspace.
-* *Enterprise Scale Reality:* Real global programs involve thousands or millions of requirements and distributed specialists working concurrently across time zones—where a dedicated *UX Designer, **Performance Engineer, **Security Architect, and **QA Lead* each own distinct specification domains.
-* *Proposed Extension to Explore:* Extending BMAD's modular role structure into a *federated, multi-contributor specification graph—where real domain specialists (UX, Performance, Security, Dev, QA) author and version their respective spec modules independently while linking them via strict **Requirement IDs and cross-domain dependency contracts*.
+- **Why It Matters:** Real global enterprise programs span thousands or millions of requirements and distributed specialists working concurrently across time zones—where dedicated *UX Designers*, *Performance Engineers*, *Security Architects*, and *QA Leads* each own distinct specification domains.
+- **Current SDD Limitation:** Although *BMAD* models specialized enterprise roles thoroughly, it is built primarily from a single-operator perspective—one engineer sequentially switching agent personas inside a single local workspace rather than supporting concurrent, multi-human domain ownership.
+- **Core Research Question:** How can single-operator multi-agent frameworks like BMAD be extended to support concurrent, distributed teams where separate specialists own and link independent specification modules?
+- **Proposed Hypothesis / Experiment:** Prototype a federated specification structure where separate domain specs (e.g., UX, Performance, Architecture, QA) are authored independently and linked via shared Requirement IDs and cross-domain dependency contracts.
 
 ### Gap 3: The Defect & Hotfix Dilemma at Scale (1M+ Lines of Code)
-* *The Core Problem:* SDD workflows excel at greenfield feature creation (Spec → Plan → Code), but leave major unanswered questions around *post-release defects and production debugging*.
-* *Questions to Test:*
-  1. When a critical bug surfaces in a 1-million-line codebase, *where do you start*—do you update the specification first and regenerate, or debug and patch the code first and back-port the fix into the spec?
-  2. How do you prevent *spec-to-code drift* during urgent hotfixes?
-  3. Can an AI agent reliably debug a subtle defect across 1M lines of code using high-level specs alone, or does debugging still depend fundamentally on *human-readable, modular, maintainable code*?
+- **Why It Matters:** Production systems inevitably encounter urgent defects and post-release hotfixes, often across massive codebases (1M+ lines of code) where regenerating entire modules from scratch is impractical and risky.
+- **Current SDD Limitation:** Current SDD workflows are heavily optimized for greenfield feature creation (Spec → Plan → Code), leaving major ambiguity around post-release debugging—specifically whether engineers should patch specs first or code first, and how to prevent spec-to-code drift during urgent fixes.
+- **Core Research Question:** When a production defect occurs in a large codebase, what is the optimal debugging and synchronization workflow (Spec-First vs. Code-First + Spec Back-Port) to fix bugs rapidly without breaking spec integrity?
+- **Proposed Hypothesis / Experiment:** Simulate a realistic post-release defect and requirement change in Example 2 across each framework to measure debugging speed, spec drift, and regression safety.
 
-### Gap 4: Maintainability & Custom Engineering Skills as the Missing Link
-* Even with a thorough specification upfront, an AI agent can still generate bloated, tightly coupled code that becomes impossible to debug months later.
-* *Hypothesis to Test:* SDD frameworks must be paired with *explicit, reusable engineering skills* (enforcing modularity, clean abstractions, logging/observability, and defensive error handling) so generated code remains maintainable and debuggable when defects occur.
+### Gap 4: Code Maintainability & Custom Engineering Skills as the Missing Link
+- **Why It Matters:** Even with an unambiguous upfront specification, AI coding agents frequently generate verbose, tightly coupled, or poorly structured code that becomes nearly impossible for humans or agents to debug months later.
+- **Current SDD Limitation:** Most SDD frameworks focus heavily on what to build (functional requirements and task breakdowns) but under-specify how to keep the resulting codebase modular, observable, and maintainable over time.
+- **Core Research Question:** To what extent do explicit, reusable engineering "skills" (modularity, clean abstractions, structured logging, defensive error handling) improve long-term debuggability in SDD-generated code?
+- **Proposed Hypothesis / Experiment:** Author a reusable maintainability skill (`skills/maintainability-guardrails.md`) and compare defect-resolution effort on code generated with vs. without architectural quality guardrails.
 
 ### Gap 5: Cloud Subscription Lock-In vs. Zero-Cost Local Open-Weight LLMs
-* *The Practical Problem:* Most SDD workflows assume paid subscriptions to frontier cloud tools (Claude Code, ChatGPT Pro, or Cursor), which quickly hit rate limits or token paywalls—especially on multi-agent frameworks like BMAD. Optimizing cost isn't about being cheap—it's about accessibility, reproducibility, and smart engineering.
-* *Core Research Question:* Can SDD frameworks achieve reliable spec-to-code execution using 100% free, locally hosted open-weight LLMs—and where does local model reasoning break down compared to frontier cloud models?
-* *Planned Local Open-Source Benchmark Stack ($0 API Cost):*
-  * *Local Runtimes:* *Ollama* / *LM Studio* (for laptop execution) and *vLLM* (for high-throughput inference on NVIDIA GPUs / university compute).
-  * *Open-Weight Models to Test:* *NVIDIA Nemotron* (reasoning/coding variants), *Qwen Coder* (7B–32B), and *DeepSeek* open models.
-  * *Open-Source Agent Harnesses:* *OpenCode, **Cline, or **Aider* connected to local OpenAI-compatible endpoints (localhost).
-* *Metrics Tracked Across Every Experiment:* Total input/output tokens consumed, wall-clock execution time, estimated cloud API dollar cost vs. $0 local execution, spec compliance rate, and defect-debugging accuracy.
+- **Why It Matters:** Relying on paid cloud coding tools (Claude Code, ChatGPT Pro, or Cursor) creates recurring token paywalls and rate limits—especially for students, academic researchers, and cost-conscious teams running token-heavy multi-agent frameworks like BMAD.
+- **Current SDD Limitation:** Nearly all SDD benchmarks and tutorials assume frontier commercial cloud models, leaving open whether free, locally hosted open-weight models can reliably follow complex multi-step SDD specifications.
+- **Core Research Question:** Can SDD frameworks achieve reliable spec-to-code execution using 100% free, locally hosted open-weight LLMs—and where does local reasoning break down compared to frontier cloud models?
+- **Proposed Hypothesis / Experiment:** Benchmark *NVIDIA Nemotron*, *Qwen Coder*, and *DeepSeek* open models locally via *Ollama / LM Studio* (laptop) and *vLLM* (NVIDIA GPU) using open-source harnesses (*OpenCode / Cline / Aider*), tracking token volume, latency, cloud dollar cost vs. $0 local cost, and spec compliance.
 
 ### Gap 6: The "Experience Paradox" — Onboarding New Graduates & Junior Engineers to SDD
-* *The Core Problem:* SDD assumes the human author already knows how to write unambiguous requirements, anticipate edge cases, define architectural guardrails, and review AI-generated plans. While engineers with 20+ years of enterprise experience catch missing non-functional requirements or coupling risks instinctively, *fresh graduates and junior developers without prior team or production experience face a steep cold-start barrier*. When a novice writes a naive specification, AI agents simply scale flawed assumptions faster.
-* *Proposed Solution & Pedagogy to Test:*
-  1. *Role-Based Engineering Checklists:* Replace blank-page spec templates with structured, progressive checklists (covering happy paths, failure/edge cases, input validation, security, observability, and testability) that encode senior engineering heuristics for students.
-  2. *Socratic Spec-Elicitation Agents:* Require the SDD workflow to actively interview the student—surfacing missing edge cases and architectural trade-offs—before approving spec.md.
-  3. *Tight, Iterative Learning Loops:* Guide students to work iteratively on small, bounded slices—drafting a checklist-backed spec, generating code, observing where it breaks, and feeding lessons back into their specification checklist.
+- **Why It Matters:** SDD shifts engineering effort from writing boilerplate to defining unambiguous requirements, anticipating edge cases, and reviewing AI plans—skills that engineers with 20+ years of experience develop over decades, but fresh graduates have rarely practiced in enterprise settings.
+- **Current SDD Limitation:** SDD tools assume the human author already knows what a complete specification looks like; when a novice writes a naive or incomplete spec, AI agents simply scale flawed assumptions faster.
+- **Core Research Question:** How can progressive, checklist-driven scaffolding and iterative learning loops enable students and junior engineers with zero prior enterprise experience to author effective SDD specifications?
+- **Proposed Hypothesis / Experiment:** Design a structured, role-based *Student SDD Starter Checklist* paired with Socratic agent questioning and tight iterative build-test-refine cycles, testing how effectively it catches missing edge cases.
+
+## 6. Planned Repository Structure
+
+## 6. Planned Repository Structure
+
+```text
+├── docs/
+│   └── images/
+│       └── sdd-overview-placeholder.png    # End-to-end SDD architecture & traceability diagram
+├── skills/
+│   └── maintainability-guardrails.md       # Custom engineering skills for clean, debuggable code
+├── templates/
+│   └── student-sdd-checklist.md          # Progressive SDD checklist for students & junior devs
+├── examples/
+│   ├── bmad/                             # Example 1 & Example 2 + token/cost logs
+│   ├── openspec/                         # Example 1 & Example 2 + token/cost logs
+│   ├── github-spec-kit/                  # Example 1 & Example 2 + token/cost logs
+│   └── superpowers/                      # Example 1 & Example 2 + token/cost logs
+└── README.md
