@@ -230,6 +230,6 @@ The long-term objective is to develop a practical, self-service scoring matrix t
 
 | Label | Evidence Type | Meaning |
 |:---:|---|---|
-| <span style="color:blue">**D**</span> | **Documentation / Literature** | Evidence from framework documentation, technical references, and published literature. |
-| <span style="color:orange">**H**</span> | **Hands-on Observation** | Findings from installing, configuring, using, and testing the frameworks. |
-| <span style="color:green">**M**</span> | **Measured Finding** | Findings supported by recorded measurements, such as token usage, execution time, defect rates, and test outcomes. |
+| ![D — blue](https://img.shields.io/badge/D-Documentation%20%2F%20Literature-blue) | **Documentation / Literature** | Evidence from framework documentation, technical references, and published literature. |
+| ![H — orange](https://img.shields.io/badge/H-Hands--on%20Observation-orange) | **Hands-on Observation** | Findings from installing, configuring, using, and testing the frameworks. |
+| ![M — green](https://img.shields.io/badge/M-Measured%20Finding-green) | **Measured Finding** | Findings supported by recorded measurements, such as token usage, execution time, defect rates, and test outcomes. |
