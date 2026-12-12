@@ -74,7 +74,7 @@ SDD shifts every role from *manual artifact creation and late-stage firefighting
 | *Parallel Multi-Feature Agent Execution* | *Spec Kitty* | Manages isolated Git worktrees so multiple feature agents work concurrently without conflicts. | TBD | TBD | TBD | TBD |
 | *Solo Rapid Prototyping & Constrained / Local LLMs* | *GSD (Open GSD)* | Low-ceremony context engineering minimizes token overhead for solo builders and local models. | TBD | TBD | TBD | TBD |
 
-### 4. SDD Framework Selection Matrix (Work in Progress)
+### 4.5 SDD Framework Selection Matrix (Work in Progress)
 
 The objective is to develop a practical, self-service scoring matrix that helps developers, students, engineering teams, and enterprise architects select an SDD framework based on their individual needs.
 
