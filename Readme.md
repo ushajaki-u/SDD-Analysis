@@ -223,7 +223,7 @@ The long-term objective is to develop a practical, self-service scoring matrix t
 │   └── maintainability-guardrails.md       # Custom engineering skills for clean, debuggable code
 ├── templates/
 │   └── student-sdd-checklist.md          # Progressive SDD checklist for students & junior devs
-├── examples/
+├── sdd_methodologies/
 │   ├── bmad/                             # Example 1 & Example 2 + token/cost logs
 │   ├── openspec/                         # Example 1 & Example 2 + token/cost logs
 │   └── github-spec-kit/                  # Example 1 & Example 2 + token/cost logs
